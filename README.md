@@ -1,105 +1,140 @@
-# 📊 Customer Churn Prediction System
+📊 Customer Churn Prediction System
 
-This is a Machine Learning–powered Streamlit web application that predicts whether a telecom customer is likely to churn based on key attributes like tenure, charges, and customer demographics.
+This is a Machine Learning–powered Streamlit web application that predicts whether a telecom customer is likely to churn (leave) or stay, based on customer details such as tenure, contract type, charges, and services used.
 
----
-
-## 🚀 Live Demo
-
-🔗 [Click to Try the App](https://customer-churn-prediction-ergnyegontmq6nbxuuykcj.streamlit.app)
+The system helps businesses identify at-risk customers early and take proactive retention actions.
 
 
+🎯 Key Features
 
----
+🔍 Single Customer Churn Prediction
 
-## 🎯 Features
+Enter customer details and instantly get Churn / Stay prediction
 
-- 🔍 Predicts customer churn using **Logistic Regression**
-- 📥 Easy-to-use form to input customer details
-- 🧠 Displays rule-based reasoning behind predictions (e.g., "low tenure", "no dependents")
-- 📊 Shows **feature importance** using model coefficients
-- 📈 Interactive data visualizations including:
-  - Bar chart (churn distribution)
-  - KDE plot (monthly charges)
-  - Stacked histogram (tenure vs churn)
-  - Pie chart (contract types)
-  - Heatmap (correlation matrix)
-- ✅ Simple to run locally using Streamlit
+Adjustable churn probability threshold
 
----
+📥 Bulk Prediction
 
-## 🛠️ Tech Stack
+Upload a CSV file with multiple customers
 
-| Layer        | Tools/Libraries                     |
-|--------------|-------------------------------------|
-| UI           | [Streamlit](https://streamlit.io)   |
-| ML Model     | Logistic Regression (scikit-learn)  |
-| Data Handling| Pandas, NumPy                       |
-| Visuals      | Seaborn, Matplotlib                 |
-| Model Saving | Joblib                              |
+Download predictions with churn labels and probabilities
 
----
+📊 Data Insights & Visualizations
 
-## 📁 Folder Structure
+Churn distribution
 
-CustomerChurnPrediction/
-├── app.py # Main Streamlit app
-├── train_model.py # ML model training script
-├── churn_model.pkl # Trained model used for prediction
-├── Telco-Customer-Churn.csv # Dataset (optional, ignored in repo)
-├── .gitignore
+Tenure vs churn
+
+Monthly charges vs churn
+
+Contract type analysis
+
+Payment method impact
+
+Senior citizen & gender analysis
+
+📈 Model Performance Dashboard
+
+Accuracy, Precision, Recall, F1-score
+
+Confusion Matrix
+
+ROC Curve & AUC
+
+Classification Report
+
+Feature Importance
+
+🧠 Explainable ML
+
+Shows which features influence churn decisions
+
+Easy to understand for non-technical users
+
+🧠 Machine Learning Model
+
+Algorithm Used: ✅ Random Forest Classifier
+
+Why Random Forest?
+
+Handles both numerical & categorical features well
+
+Reduces overfitting by combining multiple decision trees
+
+Provides feature importance for explainability
+
+📊 Model Performance (Test Data)
+Metric	Score
+Accuracy	0.78
+Precision	0.63
+Recall	0.46
+F1-Score	0.53
+
+These are realistic scores, indicating the model is learning genuine patterns rather than memorizing data.
+
+🛠️ Tech Stack
+Layer	Tools / Libraries
+UI	Streamlit
+ML Model	Random Forest (scikit-learn)
+Data Processing	Pandas, NumPy
+Visualization	Matplotlib, Seaborn
+Model Saving	Joblib
+Deployment	Streamlit Cloud
+📁 Folder Structure
+Customer-Churn-Prediction/
+│
+├── app.py                     # Main Streamlit application
+├── churn_model.pkl             # Trained ML model
+├── scaler.pkl                  # Feature scaler
+├── feature_names.pkl           # Model feature list
+├── metrics.pkl                 # Saved model performance metrics
+├── Telco-Customer-Churn.csv    # Dataset (optional / local)
+├── requirements.txt
 ├── README.md
-└── images/ # Screenshots used in README
+└── images/                     # Screenshots for documentation
 
-
----
-
-## ⚙️ How to Run Locally
-
-```bash
+⚙️ How to Run Locally
 # 1. Clone the repository
 git clone https://github.com/Praveena23-2003/Customer-Churn-Prediction.git
-cd CustomerChurnPrediction
+cd Customer-Churn-Prediction
 
-# 2. (Optional) Create a virtual environment
+# 2. (Optional) Create virtual environment
 python -m venv venv
-venv\Scripts\activate    # Windows
+venv\Scripts\activate        # Windows
 # source venv/bin/activate  # macOS/Linux
 
-# 3. Install required libraries
+# 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Train the model (only once)
-python train_model.py
-
-# 5. Run the Streamlit app
+# 4. Run the Streamlit app
 streamlit run app.py
 
-📸 Screenshots
-
-![Output](https://github.com/user-attachments/assets/d551fa5d-e12e-446e-8664-09e31bebb53d)
-![Output1](https://github.com/user-attachments/assets/896bf0a3-0c41-4e53-8e7e-01946e2681bb)
-![Output2](https://github.com/user-attachments/assets/0c420840-57a0-4246-920e-fdd99485ac9c)
-![Output3](https://github.com/user-attachments/assets/37688d0e-40a2-48f3-91d5-00561a1c5e40)
-![Output4](https://github.com/user-attachments/assets/0be0c4f2-2172-42b3-8f42-bc4ac9e69f71)
-![Output5](https://github.com/user-attachments/assets/5da3b7a3-495b-4962-8509-1df356b3bb0a)
-![Output6](https://github.com/user-attachments/assets/0fe700d9-4ba7-4af2-a089-8b7be4897fc1)
-![Output7](https://github.com/user-attachments/assets/51c3b9e1-e40f-4c6f-aac3-bc93a5aec3ee)
 
 📚 Dataset Source
+
 📂 IBM Telco Customer Churn Dataset
+A real-world telecom dataset widely used for churn analysis and ML projects.
 
-👩‍💻 Developed By
-Praveena R
-🎓 MCA Student | AI & Data Enthusiast
-🔗 GitHub: https://github.com/Praveena23-2003
-🔗 LinkedIn: https://www.linkedin.com/in/praveena-r-5b733a237?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
+💡 Why This Project Matters
 
+Helps companies reduce customer loss
 
+Saves money by targeting high-risk customers
 
+Demonstrates end-to-end ML workflow
 
+Suitable for academic evaluation, internships, and portfolios
 
+🔮 Future Enhancements
 
+SHAP-based per-customer explanations
 
+Email/notification alerts for high-risk customers
 
+Database integration (PostgreSQL / MongoDB)
 
+Authentication with role-based access
+
+Model retraining pipeline
+
+Cloud deployment with CI/CD
